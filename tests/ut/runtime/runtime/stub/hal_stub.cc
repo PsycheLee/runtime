@@ -1417,8 +1417,10 @@ drvError_t halEschedQueryInfo(unsigned int devId, ESCHED_QUERY_TYPE type, struct
     return DRV_ERROR_NONE;
 }
 
+#define DEVICE_SOMA_BASE_VADDR 0x290040000000UL
 drvError_t halMemAddressReserve(void **pp, size_t size, size_t alignment, void *addr, uint64_t flag)
 {
+    *pp = reinterpret_cast<void *>(DEVICE_SOMA_BASE_VADDR);
     return DRV_ERROR_NONE;
 }
 
@@ -1690,6 +1692,11 @@ drvError_t halStreamRestore(uint32_t dev_id, struct stream_backup_info *in)
 }
 
 drvError_t halDrvEventThreadInit(const uint32_t dev_id)
+{
+    return DRV_ERROR_NONE;
+}
+
+drvError_t halMemPoolTrim(uint32_t devId, uint64_t poolId, uint64_t *size, uint64_t poolUsedSize, uint64_t poolFreeSize)
 {
     return DRV_ERROR_NONE;
 }

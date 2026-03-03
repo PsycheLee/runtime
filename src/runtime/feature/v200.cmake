@@ -195,6 +195,7 @@ set(libruntime_v200_v201_common_src_files
     src/api_impl/api_error.cc
     src/api_impl/api_impl_david.cc
     src/api_impl/api_impl.cc
+    src/api_impl/api_impl_soma.cc
     src/api_impl/api_impl_mbuf.cc
     src/config.cc
     src/context/context.cc
@@ -231,6 +232,8 @@ set(libruntime_v200_v201_common_src_files
     src/kernel/module.cc
     src/kernel/program.cc
     src/kernel/program_common.cc
+    src/memory/soma.cc
+    src/memory/stream_mem_pool.cc
     src/launch/label.cc
     src/event/event.cc
     src/event/event_david.cc
