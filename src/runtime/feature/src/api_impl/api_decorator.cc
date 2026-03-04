@@ -836,6 +836,8 @@ rtError_t ApiDecorator::SnapShotProcessLock()
 
 rtError_t ApiDecorator::SnapShotProcessUnlock()
 {
+    RT_LOG(RT_LOG_ERROR, "[LEIHUAN]000");
+    RT_LOG_FLUSH();
     return impl_->SnapShotProcessUnlock();
 }
 
