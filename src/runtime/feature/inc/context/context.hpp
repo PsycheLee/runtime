@@ -15,6 +15,7 @@
 #include <unordered_set>
 #include "runtime/kernel.h"
 #include "runtime/mem.h"
+#include "runtime/rt_inner_mem.h"
 #include "base.hpp"
 #include "osal.hpp"
 #include "reference.hpp"
@@ -259,6 +260,14 @@ public:
     rtError_t StreamClear(const Stream * const stm, rtClearStep_t step) const;
     bool IsStreamAbortSupported();
     rtError_t StreamAbort(Stream * const stm);
+
+    // soma
+    rtError_t MemPoolFreeAsync(void * const ptr, Stream * const stm);
+ 	rtError_t MemPoolMallocAsync(void **ptr, const size_t size, const rtMemPool_t memPool, Stream * const stm);
+ 	rtError_t SomaAicpuKernelLaunch(const char *kernelName, const uint64_t size, const uint64_t va,
+ 	    const rtMemPool_t memPool, Stream * const stm, const int32_t opType, const int32_t subCmd);
+ 	rtError_t SomaAicpuLaunchValidation(const rtKernelLaunchNames_t * const launchNames, const uint32_t blockDim,
+ 	    const rtArgsEx_t * const argsInfo, const Stream * const stm, const uint32_t flags) const;
 
     rtError_t GetStackBuffer(const rtBinHandle binHandle, const uint32_t coreType, const uint32_t coreId,
                              const void **stack, uint32_t *stackSize) const;
